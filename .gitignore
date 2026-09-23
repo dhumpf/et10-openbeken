@@ -1,0 +1,37 @@
+# Firmware images. Stock dumps carry the wifi PSK, auth key and uuid in clear,
+# and vendor images are not ours to redistribute.
+*.bin
+*.rbl
+*.raw
+
+# Captures
+*.pcap
+*.pcapng
+*.pklg
+*.log
+
+# Local notes and scratch
+scratch/
+*.bak
+.DS_Store
+
+# Account credentials. Never commit.
+devices.json
+app-secrets.json
+session.json
+hmac-key.json
+tuya-account.json
+apiparams.json
+stock-backup.bin
+
+# tinytuya wizard. apiKey and apiSecret live in tinytuya.json.
+tinytuya.json
+tuya-raw.json
+snapshot.json
+
+__pycache__/
+*.pyc
+
+tuya-pinned.pem
+
+.venv/

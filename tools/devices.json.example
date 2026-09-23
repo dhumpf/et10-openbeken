@@ -1,0 +1,9 @@
+[
+  {
+    "id": "<device id from the Tuya account>",
+    "name": "Plug 1",
+    "key": "<localKey>",
+    "ip": "<lan ip, optional>",
+    "mac": "<factory mac, optional>"
+  }
+]
