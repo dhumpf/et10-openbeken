@@ -15,7 +15,9 @@ The flash needs two per-device secrets. This repo can get you one of them.
 | Secret | Where it comes from |
 |---|---|
 | `localKey` | Bind the plug in Smart Life. Link that account to a Tuya IoT developer project. Run the tinytuya wizard. It writes the value into `devices.json` under the field `key` |
-| `secKey` | Neither account shows it. The consumer app API returns it, and signing that request takes a key recovered by reverse engineering the Smart Life APK. This repo does not include that key |
+| `secKey` | Neither account shows it. The consumer app API returns it, and signing that request takes a key recovered by reverse engineering the Smart Life APK |
+
+Hint: [tuya-sign-hacking](https://github.com/nalajcie/tuya-sign-hacking) already extracts that signing key from the app image. It targets an older Tuya Smart build.
 
 If you do not already have `secKey`, stop. `plan` and `flash` will not send the image, and the bootloader would reject it without that value. The rest of this file is the procedure for someone who already has both.
 
@@ -74,7 +76,7 @@ No warranty of any kind. See [LICENSE](LICENSE).
 - The plug bound to your own Tuya account, from the Smart Life app
 - A Tuya IoT developer project linked to that account
 - `devices.json` from the tinytuya wizard (`id`, and `key` holding the `localKey`)
-- `secKey` already in hand, copied into `app-secrets.json` next to that same `localKey`. This repo does not obtain it
+- `secKey` in `app-secrets.json`, next to that same `localKey`. Reverse engineered, see above
 - An OpenBeken BK7238 QIO build
 - The payload prepared as below
 
@@ -84,7 +86,7 @@ No warranty of any kind. See [LICENSE](LICENSE).
 |---|---|---|
 | 1 | Bind the plug in Smart Life | the Smart Life app |
 | 2 | Fill `devices.json` | tinytuya wizard and the IoT project |
-| 3 | Put `secKey` in `app-secrets.json` | you already have it. This repo does not obtain it |
+| 3 | Put `secKey` in `app-secrets.json` | reverse engineered, see above |
 | 4 | `plan`, then `flash` | both files, plus the payload |
 | 5 | manage record `state 1` | written by the device itself |
 | 6 | Bootloader applies the XZ payload | - |
@@ -101,8 +103,8 @@ and with `name` and `mac` when the cloud returns them. Copy `key` into
 `app-secrets.json` as `localKey`. Shapes are `tools/devices.json.example` and
 `tools/app-secrets.json.example`.
 
-Put `secKey` in `app-secrets.json` only if you already have it. See "Read this
-first". Nothing in the Smart Life app or the IoT project produces the value.
+Put `secKey` in `app-secrets.json`. Reverse engineered, see above. Nothing in
+the Smart Life app or the IoT project produces the value.
 
 `plan` and `flash` are the commands that read both files. They refuse to send
 if `localKey` does not equal `key`, and the OTA HMAC is computed from `secKey`.

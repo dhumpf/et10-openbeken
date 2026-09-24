@@ -15,7 +15,7 @@ scratch/
 *.bak
 .DS_Store
 
-# Account credentials. Never commit.
+# Account credentials
 devices.json
 app-secrets.json
 session.json
@@ -32,6 +32,7 @@ snapshot.json
 __pycache__/
 *.pyc
 
+# cert files
 tuya-pinned.pem
 
 .venv/
