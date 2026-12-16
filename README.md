@@ -26,6 +26,11 @@ Background and the story of getting there:
 
 The module is a Tuya **T1-2S** carrying a **BK7238**.
 
+The sibling EIGHTREE **ET15** (with power metering) is a different chip, a
+Realtek **RTL8711DAF**, so this image does not fit it. The OTA route and the
+`localKey`/`secKey` model carry over, only the firmware image and a Realtek
+boot fix differ.
+
 ## Why not tuya-cloudcutter
 
 [tuya-cloudcutter](https://github.com/tuya-cloudcutter/tuya-cloudcutter) is the
@@ -115,7 +120,8 @@ The payload carries a `src_crc32` computed over the stock app, so a plug on a
 different build rejects the header. That rejection is safe, but it burns the
 manage record. `plugflash` will not guess the crc: pass `--assume-stock` when
 you have confirmed this is the stock build, or `--src-crc 0x...` when you
-measured it.
+measured it. Known values per build are collected in
+[FIRMWARE-CRC.md](FIRMWARE-CRC.md).
 
 ## Payload preparation
 
