@@ -21,7 +21,8 @@ import binascii, os, struct, subprocess, sys, tempfile
 
 RAW, OUT = sys.argv[1], sys.argv[2]
 # No default. plugflash refuses to guess this, so the builder does not either.
-# For the stock 1.18.302 build the value is 0x4e574bf5, but confirm your own.
+# For the ET10 stock 1.0.2 app the value is 0x4e574bf5, but confirm your own.
+# (1.18.302 is the OpenBK7238 build flashed to, not a stock version.)
 if not os.environ.get("SRC_CRC32"):
     sys.exit("set SRC_CRC32 to the crc32 over the RUNNING app, de-interleaved.\n"
              "A wrong value is rejected at the header gate, before any write,\n"
