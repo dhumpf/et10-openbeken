@@ -4,13 +4,20 @@ The OTA header gates on `src_crc32`, a crc32 over the running stock app. It is
 per build, so it changes with every stock firmware revision. You need the value
 that matches the plug in front of you, not someone else's.
 
+**The crc input range is fixed, and it is not the app slice length.** For ET10
+1.0.2 the accepted value is crc32 over the first **506816** de-interleaved
+bytes, not the full de-interleaved app. The same app trimmed to 748896 bytes
+gives `0x41123052`, which the bootloader rejects at the header. When you dump a
+new build, establish its correct length the same way (the value is in
+`tools/plugflash.py` as `STOCK_SRC_LEN`) before adding a row.
+
 This file collects the known values, plus the plug-specific details you need to
 bring a flashed unit up in OpenBeken. If you dump a build that is not listed,
 please add a row and a notes block.
 
-| Device | Module / chip | Stock `firmVer` | `src_crc32` | Metering | OBK pins |
-|---|---|---|---|---|---|
-| EIGHTREE ET10 | Tuya T1-2S / BK7238 | 1.0.2 | `0x4E574BF5` | none | P8 Rel, P9 Btn, P10 WifiLED_n |
+| Device | Module / chip | Stock `firmVer` | `src_crc32` | crc length (de-interleaved) | Metering | OBK pins |
+|---|---|---|---|---|---|---|
+| EIGHTREE ET10 | Tuya T1-2S / BK7238 | 1.0.2 | `0x4E574BF5` | 506816 bytes | none | P8 Rel, P9 Btn, P10 WifiLED_n |
 
 ## EIGHTREE ET10 (BK7238)
 
